@@ -46,7 +46,7 @@ class LangChain4jEmbeddingStoreMissingStoreTest extends CamelTestSupport {
         assertThatThrownBy(this::addSearchRoute)
                 .rootCause()
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("embeddingStoreFactory");
+                .hasMessage("The embeddingStoreFactory " + StubFactory.class.getName() + " created no EmbeddingStore");
     }
 
     @Test

@@ -77,11 +77,15 @@ public class LangChain4jEmbeddingStoreProducer extends DefaultProducer {
         if (embeddingStoreFactory != null) {
             embeddingStoreFactory.setCamelContext(getEndpoint().getCamelContext());
             EmbeddingStore es = embeddingStoreFactory.createEmbeddingStore();
+            if (es == null) {
+                throw new IllegalArgumentException(
+                        "The embeddingStoreFactory " + embeddingStoreFactory.getClass().getName()
+                                                   + " created no EmbeddingStore");
+            }
             getEndpoint().getConfiguration().setEmbeddingStore(es);
         }
         if (getEndpoint().getConfiguration().getEmbeddingStore() == null) {
-            throw new IllegalArgumentException(
-                    "Either embeddingStore or embeddingStoreFactory must be set, and the factory must create an EmbeddingStore");
+            throw new IllegalArgumentException("Either embeddingStore or embeddingStoreFactory must be set");
         }
     }
 
